@@ -1,446 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HER INFINITY | Timeless Sarees, Jewellery & Stories</title>
-<meta name="description" content="Discover timeless sarees, beautiful jewellery and stories at HER INFINITY.">
-
-<style>
-:root {
-  --wine: #642638;
-  --gold: #b18a50;
-  --cream: #faf6ef;
-  --ink: #292321;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--ink);
-  font-family: Georgia, serif;
-}
-.topbar {
-  background: var(--wine);
-  color: white;
-  text-align: center;
-  padding: 10px;
-  font: 11px Arial;
-  letter-spacing: 2px;
-}
-header {
-  padding: 25px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #e8ded2;
-  gap: 15px;
-}
-.logo {
-  color: var(--wine);
-  font-size: 28px;
-  letter-spacing: 5px;
-  font-weight: bold;
-}
-.tagline {
-  font: 10px Arial;
-  letter-spacing: 2px;
-  color: #806b60;
-  margin-top: 7px;
-}
-nav {
-  display: flex;
-  gap: 22px;
-  flex-wrap: wrap;
-}
-nav a {
-  text-decoration: none;
-  color: var(--ink);
-  font: 12px Arial;
-}
-nav a:hover { color: var(--gold); }
-.cart {
-  border: 1px solid var(--wine);
-  padding: 10px 15px;
-  background: transparent;
-  color: var(--wine);
-  cursor: pointer;
-}
-.hero {
-  min-height: 490px;
-  padding: 75px 8%;
-  display: flex;
-  align-items: center;
-  background:
-    radial-gradient(ellipse at 80% 50%, #d5b9a0 0%, transparent 42%),
-    linear-gradient(110deg, #eee1d3, #f9f2e9 65%, #dfc8b6);
-}
-.hero-content { max-width: 540px; }
-.eyebrow {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font: 11px Arial;
-  text-transform: uppercase;
-}
-h1 {
-  color: var(--wine);
-  font-size: clamp(42px, 7vw, 75px);
-  line-height: 1.08;
-  font-weight: normal;
-  margin: 22px 0;
-}
-.hero p {
-  color: #62534c;
-  line-height: 1.8;
-  font-size: 16px;
-}
-.primary {
-  display: inline-block;
-  background: var(--wine);
-  color: white;
-  text-decoration: none;
-  padding: 15px 27px;
-  margin-top: 20px;
-  font: 11px Arial;
-  letter-spacing: 2px;
-  border: none;
-  cursor: pointer;
-}
-.section {
-  padding: 75px 7%;
-  text-align: center;
-}
-.section-title {
-  font-size: 38px;
-  color: var(--wine);
-  font-weight: normal;
-  margin: 12px 0;
-}
-.intro {
-  max-width: 600px;
-  margin: 15px auto 35px;
-  line-height: 1.8;
-  color: #77685f;
-  font-size: 14px;
-}
-.products {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  text-align: left;
-}
-.product {
-  background: white;
-  padding-bottom: 20px;
-}
-.product-art {
-  height: 270px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 70px;
-}
-.art1 { background: linear-gradient(140deg,#d7b6a6,#8e5260); }
-.art2 { background: linear-gradient(140deg,#d6c6a5,#eee1cb); }
-.art3 { background: linear-gradient(140deg,#a88e7c,#614b42); }
-.product-info { padding: 18px; }
-.product h3 {
-  color: var(--wine);
-  font-size: 19px;
-  font-weight: normal;
-}
-.product p {
-  color: #84776e;
-  font: 12px Arial;
-  line-height: 1.6;
-}
-.product button {
-  background: transparent;
-  border: 1px solid var(--wine);
-  color: var(--wine);
-  padding: 11px 15px;
-  cursor: pointer;
-}
-.product button:hover {
-  background: var(--wine);
-  color: white;
-}
-.story {
-  background: #eee4d8;
-  padding: 75px 10%;
-  text-align: center;
-}
-.story p {
-  max-width: 720px;
-  margin: 25px auto;
-  line-height: 2;
-  color: #66564c;
-}
-footer {
-  background: var(--wine);
-  color: white;
-  text-align: center;
-  padding: 45px 20px;
-}
-footer p {
-  font: 12px Arial;
-  line-height: 2;
-}
-footer a { color: #f2d9a9; }
-#cartPanel {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #0008;
-  z-index: 10;
-  justify-content: center;
-  align-items: center;
-}
-.cart-box {
-  background: white;
-  padding: 28px;
-  width: min(420px,90%);
-  max-height: 80vh;
-  overflow: auto;
-}
-.cart-box h2 { color: var(--wine); }
-.cart-line {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 0;
-  border-bottom: 1px solid #eee;
-  font: 13px Arial;
-}
-.close {
-  float: right;
-  background: none;
-  border: 0;
-  font-size: 22px;
-  cursor: pointer;
-}
-@media(max-width:700px) {
-  header { flex-wrap: wrap; }
-  nav {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    gap: 15px;
-  }
-  .hero { min-height: 390px; padding: 55px 7%; }
-  .products { grid-template-columns: 1fr; }
-  .product-art { height: 240px; }
-  .section { padding: 55px 6%; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#641f3b">
+  <meta name="description" content="Discover timeless handloom sarees, meaningful jewellery and little treasures at HER INFINITY. Every woman. Infinite stories.">
+  <title>HER INFINITY | Timeless Sarees & Jewellery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--wine:#641f3b;--wine2:#842b50;--ink:#292329;--muted:#766d70;--cream:#fbf7f3;--rose:#f3e7e8;--line:#e8dcda;--gold:#b89562}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:"DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+    .announcement{background:#281e24;color:#fff;text-align:center;padding:10px 14px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+    header{position:sticky;top:0;z-index:20;background:#fffdfb;border-bottom:1px solid var(--line)}
+    .nav{max-width:1200px;margin:auto;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;flex-direction:column;gap:3px;min-width:210px}.brand strong{font-family:"Playfair Display",serif;font-size:25px;letter-spacing:4px;font-weight:600;color:var(--wine)}.brand span{font-size:9px;letter-spacing:1.5px;color:var(--muted)}
+    .links{display:flex;align-items:center;gap:28px;font-size:12px;letter-spacing:1px;text-transform:uppercase}.links a:hover{color:var(--wine)}
+    .bag{border:1px solid var(--wine);background:transparent;color:var(--wine);padding:10px 16px;font-size:11px;letter-spacing:1px}
+    .hero{background:linear-gradient(90deg,rgba(251,247,243,.97) 0%,rgba(251,247,243,.88) 45%,rgba(251,247,243,.12) 100%),url("https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1800&q=85") center 35%/cover;min-height:530px;display:flex;align-items:center}
+    .hero-inner{max-width:1200px;width:100%;margin:auto;padding:70px 7%}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--wine);font-weight:700}
+    h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}h1{font-size:clamp(46px,6vw,76px);line-height:1.04;max-width:650px;margin:20px 0;color:#30232a}
+    .hero p{max-width:490px;line-height:1.9;color:#655b60;font-size:14px}
+    .btn{display:inline-block;background:var(--wine);color:white;border:1px solid var(--wine);padding:14px 23px;margin-top:18px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;transition:.2s}
+    .btn:hover{background:var(--wine2)}.btn-outline{background:transparent;color:var(--wine)}
+    .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:1000px;margin:0 auto;padding:27px 5%;text-align:center;border-bottom:1px solid var(--line)}
+    .trust div{font-size:11px;letter-spacing:1px;color:var(--muted)}.trust b{display:block;color:var(--wine);font-family:"Playfair Display",serif;font-size:17px;font-weight:500;margin-bottom:5px}
+    section{scroll-margin-top:90px}.section{max-width:1200px;margin:auto;padding:78px 5%}.section-head{text-align:center;margin-bottom:34px}.section-head h2{font-size:clamp(32px,4vw,43px);margin:10px 0}.section-head p{font-size:13px;color:var(--muted);line-height:1.8}
+    .category-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.category{position:relative;min-height:350px;overflow:hidden;background:var(--rose)}.category img{width:100%;height:100%;min-height:350px;object-fit:cover;display:block;transition:transform .5s}.category:hover img{transform:scale(1.04)}
+    .category-copy{position:absolute;left:25px;bottom:25px;background:rgba(255,253,251,.94);padding:20px 24px;min-width:190px}.category-copy small{font-size:9px;letter-spacing:2px;color:var(--wine);text-transform:uppercase}.category-copy h3{font-size:28px;margin:7px 0 12px}.category-copy a{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--wine);border-bottom:1px solid var(--wine);padding-bottom:4px}
+    .products-wrap{background:var(--cream)}.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 28px}.filter{background:transparent;border:1px solid var(--line);padding:9px 17px;color:var(--muted);font-size:11px}.filter.active,.filter:hover{background:var(--wine);border-color:var(--wine);color:white}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.product{background:white;border:1px solid #eee5e2}.product img{width:100%;height:265px;object-fit:cover;display:block;background:#eee}.product-info{padding:16px}.product-type{font-size:9px;letter-spacing:1.5px;color:var(--wine);text-transform:uppercase}.product h3{font-size:19px;margin:7px 0}.price{font-size:12px;color:var(--muted);margin-bottom:12px}.product-actions{display:flex;gap:8px}.product-actions button{flex:1;padding:10px 7px;font-size:10px;letter-spacing:.5px;border:1px solid var(--wine);background:white;color:var(--wine)}.product-actions button:first-child{background:var(--wine);color:white}
+    .story{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.story img{width:100%;height:420px;object-fit:cover}.story h2{font-size:42px;line-height:1.15;margin:13px 0}.story p{font-size:13px;line-height:2;color:var(--muted)}
+    .contact{background:#f4e9e9;text-align:center;padding:65px 5%}.contact h2{font-size:38px;margin:10px 0}.contact p{color:var(--muted);font-size:13px;line-height:1.8}
+    footer{background:#281e24;color:#f8eeee;padding:38px 5%;text-align:center}.footer-brand{font-family:"Playfair Display",serif;font-size:24px;letter-spacing:4px}.footer-note{font-size:10px;letter-spacing:1px;color:#d2c1c6;margin-top:10px}.footer-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:20px 0;font-size:11px}
+    .whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:30;background:#218b57;color:white;border-radius:30px;padding:13px 18px;font-size:12px;box-shadow:0 5px 18px #0002}
+    .bag-panel{position:fixed;right:0;top:0;height:100%;width:min(390px,100%);background:white;z-index:50;box-shadow:-8px 0 30px #0002;padding:25px;transform:translateX(110%);transition:.25s;overflow:auto}.bag-panel.open{transform:translateX(0)}.bag-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.bag-top h3{font-size:25px;margin:0}.close{border:0;background:transparent;font-size:25px}.bag-items{padding:15px 0}.bag-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.bag-row button{border:0;background:none;color:var(--wine);text-decoration:underline;font-size:11px}.empty{color:var(--muted);font-size:13px}.checkout{width:100%;padding:14px;background:#218b57;color:white;border:0;font-size:12px;letter-spacing:1px;text-transform:uppercase}.note{font-size:10px;color:var(--muted);line-height:1.6;margin-top:12px}
+    @media(max-width:800px){.nav{flex-wrap:wrap;padding:14px 5%}.brand{min-width:0}.links{order:3;width:100%;justify-content:space-between;gap:10px;font-size:10px}.hero{min-height:500px;background-position:58% center}.hero-inner{padding:60px 7%}.category-grid,.story{grid-template-columns:1fr}.products{grid-template-columns:repeat(2,1fr);gap:12px}.product img{height:210px}.story img{height:320px}.trust{padding:22px 3%}.trust div{font-size:9px}}
+    @media(max-width:420px){.brand strong{font-size:21px}.brand span{font-size:8px}.bag{padding:8px 10px}.products{grid-template-columns:1fr 1fr}.product img{height:170px}.product-info{padding:11px}.product h3{font-size:16px}.product-actions{flex-direction:column}.hero p{font-size:13px}}
+  </style>
 </head>
-
 <body>
+  <div class="announcement">Celebrating every woman, every story</div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#home"><strong>HER INFINITY</strong><span>TIMELESS SAREES, JEWELLERY & STORIES</span></a>
+      <div class="links"><a href="#home">Home</a><a href="#sarees">Sarees</a><a href="#jewellery">Jewellery</a><a href="#story">Our Story</a><a href="#contact">Contact</a></div>
+      <button class="bag" onclick="toggleBag()">BAG (<span id="bag-count">0</span>)</button>
+    </nav>
+  </header>
 
-<div class="topbar">
-CELEBRATING EVERY WOMAN, EVERY STORY
-</div>
-
-<header>
-  <div>
-    <div class="logo">HER INFINITY</div>
-    <div class="tagline">TIMELESS SAREES, JEWELLERY & STORIES</div>
-  </div>
-
-  <nav>
-    <a href="#home">HOME</a>
-    <a href="#sarees">SAREES</a>
-    <a href="#jewellery">JEWELLERY</a>
-    <a href="#story">OUR STORY</a>
-    <a href="#contact">CONTACT</a>
-  </nav>
-
-  <button class="cart" onclick="showCart()">
-    BAG (<span id="count">0</span>)
-  </button>
-</header>
-
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">A celebration of womanhood</div>
-    <h1>Every woman.<br>Infinite stories.</h1>
-    <p>
-      Discover timeless handloom sarees, meaningful
-      jewellery and little treasures that celebrate
-      the woman you are and the woman you are becoming.
-    </p>
-    <a class="primary" href="#sarees">EXPLORE COLLECTION</a>
-  </div>
-</section>
-
-<section class="section" id="sarees">
-  <div class="eyebrow">Woven with tradition</div>
-  <h2 class="section-title">The Saree Collection</h2>
-  <p class="intro">
-    Celebrating India's beautiful handloom traditions,
-    one drape at a time.
-  </p>
-
-  <div class="products">
-    <article class="product">
-      <div class="product-art art1">🌸</div>
-      <div class="product-info">
-        <h3>Mul Cotton Elegance</h3>
-        <p>Soft, graceful and effortlessly timeless.</p>
-        <p>Price on request</p>
-        <button onclick="add('Mul Cotton Elegance')">Add to bag</button>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow">A celebration of womanhood</div>
+        <h1>Every woman.<br>Infinite stories.</h1>
+        <p>Discover timeless handloom sarees, meaningful jewellery and little treasures that celebrate the woman you are and the woman you are becoming.</p>
+        <a class="btn" href="#collections">Explore collection</a>
       </div>
-    </article>
+    </section>
 
-    <article class="product">
-      <div class="product-art art2">🪷</div>
-      <div class="product-info">
-        <h3>Handloom Stories</h3>
-        <p>Inspired by India's rich weaving heritage.</p>
-        <p>Price on request</p>
-        <button onclick="add('Handloom Stories')">Add to bag</button>
+    <div class="trust">
+      <div><b>Thoughtfully chosen</b>Pieces with a story</div>
+      <div><b>Tradition, reimagined</b>Made to feel like you</div>
+      <div><b>Personal service</b>Order with us on WhatsApp</div>
+    </div>
+
+    <section class="section" id="collections">
+      <div class="section-head"><div class="eyebrow">Find your forever piece</div><h2>Explore our collections</h2><p>Timeless drapes and thoughtful details, selected with care.</p></div>
+      <div class="category-grid">
+        <article class="category" id="sarees">
+          <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=85" alt="Traditional Indian saree">
+          <div class="category-copy"><small>Woven with tradition</small><h3>Sarees</h3><a href="#products" onclick="setFilter('saree')">Discover sarees →</a></div>
+        </article>
+        <article class="category" id="jewellery">
+          <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1000&q=85" alt="Elegant jewellery">
+          <div class="category-copy"><small>Details that tell a story</small><h3>Jewellery</h3><a href="#products" onclick="setFilter('jewellery')">Discover jewellery →</a></div>
+        </article>
       </div>
-    </article>
+    </section>
 
-    <article class="product">
-      <div class="product-art art3">✨</div>
-      <div class="product-info">
-        <h3>Everyday Grace</h3>
-        <p>Classic beauty for every occasion.</p>
-        <p>Price on request</p>
-        <button onclick="add('Everyday Grace')">Add to bag</button>
+    <section class="products-wrap" id="products">
+      <div class="section">
+        <div class="section-head"><div class="eyebrow">A little something special</div><h2>Our featured pieces</h2><p>These are sample listings. Replace the names and photographs with your actual stock before taking customer orders.</p></div>
+        <div class="filters">
+          <button class="filter active" onclick="setFilter('all')">All pieces</button>
+          <button class="filter" onclick="setFilter('saree')">Sarees</button>
+          <button class="filter" onclick="setFilter('jewellery')">Jewellery</button>
+        </div>
+        <div class="products" id="product-grid"></div>
       </div>
-    </article>
-  </div>
-</section>
+    </section>
 
-<section class="section" id="jewellery">
-  <div class="eyebrow">Details that tell a story</div>
-  <h2 class="section-title">Jewellery & Treasures</h2>
-  <p class="intro">
-    Thoughtful little details that make every woman
-    feel extraordinary.
-  </p>
-
-  <div class="products">
-    <article class="product">
-      <div class="product-art art2">💫</div>
-      <div class="product-info">
-        <h3>Oxidised Collection</h3>
-        <p>Traditional charm with a modern spirit.</p>
-        <p>Price on request</p>
-        <button onclick="add('Oxidised Collection')">Add to bag</button>
+    <section class="section" id="story">
+      <div class="story">
+        <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1000&q=85" alt="Indian woman in traditional clothing">
+        <div><div class="eyebrow">The heart of HER INFINITY</div><h2>From the woman you are to the woman you are becoming.</h2><p>HER INFINITY is a celebration of every woman and every chapter of her story. We bring together timeless sarees and meaningful jewellery for the moments that matter and the everyday moments that become memories.</p><p>Our promise is simple: thoughtful choices, warm personal service and pieces that help you express your own story.</p><a class="btn btn-outline" href="#contact">Connect with us</a></div>
       </div>
-    </article>
+    </section>
 
-    <article class="product">
-      <div class="product-art art3">🌺</div>
-      <div class="product-info">
-        <h3>Brass Treasures</h3>
-        <p>Artful pieces inspired by heritage.</p>
-        <p>Price on request</p>
-        <button onclick="add('Brass Treasures')">Add to bag</button>
-      </div>
-    </article>
+    <section class="contact" id="contact">
+      <div class="eyebrow">We would love to hear from you</div><h2>Your story starts here.</h2>
+      <p>Questions about a saree, a jewellery piece or an order?<br>Send us a message and we'll be happy to help.</p>
+      <a class="btn" href="#" onclick="openWhatsApp('Hello HER INFINITY! I would like to know more about your collection.');return false;">Chat with us on WhatsApp</a>
+    </section>
+  </main>
 
-    <article class="product">
-      <div class="product-art art1">💎</div>
-      <div class="product-info">
-        <h3>Handcrafted Beauty</h3>
-        <p>Unique details, thoughtfully chosen.</p>
-        <p>Price on request</p>
-        <button onclick="add('Handcrafted Beauty')">Add to bag</button>
-      </div>
-    </article>
-  </div>
-</section>
+  <footer>
+    <div class="footer-brand">HER INFINITY</div><div class="footer-note">TIMELESS SAREES, JEWELLERY & STORIES</div>
+    <div class="footer-links"><a href="#home">Home</a><a href="#sarees">Sarees</a><a href="#jewellery">Jewellery</a><a href="#story">Our Story</a><a href="#contact">Contact</a></div>
+    <div class="footer-note">© <span id="year"></span> HER INFINITY. Every woman. Infinite stories.</div>
+  </footer>
 
-<section class="story" id="story">
-  <div class="eyebrow">The heart of our brand</div>
-  <h2 class="section-title">Our Story</h2>
-  <p>
-    HER INFINITY was born from a simple belief:
-    every woman carries countless stories within her.
-    She is a daughter, a mother, a dreamer, a creator
-    and so much more.
-    <br><br>
-    We celebrate her individuality through timeless
-    sarees, beautiful jewellery and meaningful stories.
-    Because her journey has no limits.
-  </p>
-  <div class="eyebrow">
-    HER INFINITY — EVERY WOMAN, INFINITE POSSIBILITIES
-  </div>
-</section>
+  <a class="whatsapp-float" href="#" onclick="openWhatsApp('Hello HER INFINITY! I have a question.');return false;">WhatsApp us</a>
 
-<footer id="contact">
-  <div class="logo" style="color:#f2d9a9">HER INFINITY</div>
-  <p>Timeless Sarees, Jewellery & Stories</p>
-  <p>For product enquiries and orders</p>
-  <p><a href="mailto:herinfinity.27@gmail.com">Email HER INFINITY</a></p>
-  <p>Instagram | Facebook | WhatsApp</p>
-  <p>© 2026 HER INFINITY. All rights reserved.</p>
-</footer>
+  <aside class="bag-panel" id="bag-panel" aria-label="Shopping bag">
+    <div class="bag-top"><h3>Your bag</h3><button class="close" onclick="toggleBag()" aria-label="Close bag">×</button></div>
+    <div class="bag-items" id="bag-items"><p class="empty">Your bag is waiting for something lovely.</p></div>
+    <button class="checkout" onclick="checkoutWhatsApp()">Send order on WhatsApp</button>
+    <p class="note">Your order request will open in WhatsApp. We will confirm availability, final pricing, delivery charges and payment details with you before confirming the order.</p>
+  </aside>
 
-<div id="cartPanel">
-  <div class="cart-box">
-    <button class="close" onclick="hideCart()">×</button>
-    <h2>Your Shopping Bag</h2>
-    <div id="cartItems">Your bag is empty.</div>
-    <button class="primary" onclick="orderWhatsApp()">
-      ENQUIRE ON WHATSAPP
-    </button>
-  </div>
-</div>
+  <script>
+    // IMPORTANT: Replace the digits below with your WhatsApp number.
+    // Use country code + number, digits only. India example: 919876543210
+    const WHATSAPP_NUMBER = "91XXXXXXXXXX";
 
-<script>
-let bag = [];
+    // Replace these sample listings, prices and image links with your real products.
+    const products = [
+      {id:1,type:"saree",name:"Handloom Cotton Saree",price:"Price on request",image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"},
+      {id:2,type:"saree",name:"Mul Cotton Saree",price:"Price on request",image:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=700&q=85"},
+      {id:3,type:"jewellery",name:"Oxidised Silver Earrings",price:"Price on request",image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=85"},
+      {id:4,type:"jewellery",name:"Statement Necklace",price:"Price on request",image:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=85"}
+    ];
+    let bag = [];
+    let currentFilter = "all";
 
-function add(name) {
-  bag.push(name);
-  document.getElementById('count').textContent = bag.length;
-  alert(name + ' added to your bag!');
-}
-
-function showCart() {
-  document.getElementById('cartPanel').style.display = 'flex';
-  renderCart();
-}
-
-function hideCart() {
-  document.getElementById('cartPanel').style.display = 'none';
-}
-
-function renderCart() {
-  const area = document.getElementById('cartItems');
-
-  if (!bag.length) {
-    area.textContent = 'Your bag is empty.';
-    return;
-  }
-
-  area.innerHTML = bag.map((name, i) =>
-    '<div class="cart-line"><span>' + name +
-    '</span><button onclick="removeItem(' + i +
-    ')">Remove</button></div>'
-  ).join('');
-}
-
-function removeItem(index) {
-  bag.splice(index, 1);
-  document.getElementById('count').textContent = bag.length;
-  renderCart();
-}
-
-function orderWhatsApp() {
-  if (!bag.length) {
-    alert('Please add a product first.');
-    return;
-  }
-
-  alert('Your shopping bag is ready! WhatsApp ordering will be activated after adding your business number.');
-}
-</script>
-
+    function renderProducts(){
+      const grid=document.getElementById("product-grid");
+      const visible=products.filter(p=>currentFilter==="all"||p.type===currentFilter);
+      grid.innerHTML=visible.map(p=>`
+        <article class="product">
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
+          <div class="product-info">
+            <div class="product-type">${p.type==="saree"?"Saree":"Jewellery"}</div>
+            <h3>${p.name}</h3><div class="price">${p.price}</div>
+            <div class="product-actions">
+              <button onclick="addToBag(${p.id})">Add to bag</button>
+              <button onclick="orderOne(${p.id})">Enquire</button>
+            </div>
+          </div>
+        </article>`).join("");
+      document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.textContent.toLowerCase().includes(currentFilter==="all"?"all":currentFilter)));
+    }
+    function setFilter(type){currentFilter=type;renderProducts();}
+    function addToBag(id){const p=products.find(x=>x.id===id);const found=bag.find(x=>x.id===id);if(found)found.qty++;else bag.push({...p,qty:1});renderBag();document.getElementById("bag-panel").classList.add("open");}
+    function removeFromBag(id){bag=bag.filter(x=>x.id!==id);renderBag();}
+    function renderBag(){
+      document.getElementById("bag-count").textContent=bag.reduce((n,p)=>n+p.qty,0);
+      const box=document.getElementById("bag-items");
+      box.innerHTML=bag.length?bag.map(p=>`<div class="bag-row"><span>${p.name} × ${p.qty}<br><small>${p.price}</small></span><button onclick="removeFromBag(${p.id})">Remove</button></div>`).join(""):'<p class="empty">Your bag is waiting for something lovely.</p>';
+    }
+    function toggleBag(){document.getElementById("bag-panel").classList.toggle("open");}
+    function openWhatsApp(message){
+      if(WHATSAPP_NUMBER.includes("X")){alert("Please add your HER INFINITY WhatsApp number in the code first. Find WHATSAPP_NUMBER near the bottom of index.html.");return;}
+      window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+    }
+    function orderOne(id){const p=products.find(x=>x.id===id);openWhatsApp("Hello HER INFINITY! I am interested in: "+p.name+". Please share availability, price and details.");}
+    function checkoutWhatsApp(){
+      if(!bag.length){alert("Your bag is empty. Please add a product first.");return;}
+      const lines=bag.map(p=>"- "+p.name+" × "+p.qty+" ("+p.price+")").join("\n");
+      openWhatsApp("Hello HER INFINITY! I would like to enquire about these items:\n"+lines+"\nPlease confirm availability, final price and delivery details.");
+    }
+    document.getElementById("year").textContent=new Date().getFullYear();
+    renderProducts();renderBag();
+  </script>
 </body>
 </html>
